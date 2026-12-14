@@ -3,6 +3,10 @@
 Validate email syntax, verify active DNS MX mail servers, block 10,000+ disposable/throwaway email domains, and catch domain typos (`gmial.com` -> `gmail.com`) in real time.
 
 🔗 **Get your free API key:** [Email & Lead Hygiene API on RapidAPI](https://rapidapi.com/medhakamath/api/email-lead-hygiene) *(100 free requests/month)*
+* 📦 **Official Python SDK (PyPI):** [email-lead-hygiene on PyPI](https://pypi.org/project/email-lead-hygiene/0.1.0/)
+
+## Endpoint
+* **`GET /v1/verify`** — Checks address syntax, mail server records, throwaway domain lists, role accounts, and typo suggestions (`did_you_mean`).
 
 ## Features
 - **Syntax Validation:** Checks standard email address formatting.
@@ -11,7 +15,31 @@ Validate email syntax, verify active DNS MX mail servers, block 10,000+ disposab
 - **Typo Detection:** Suggests fixes for common spelling mistakes (`did_you_mean`).
 - **Deliverability Score:** Returns a simple `0–100` quality score for signup forms and CRM cleaning.
 
+---
+
+## Option 1: Quick Start with Official Python SDK (Recommended)
+
+Install the package from PyPI:
+
+```bash
+pip install email-lead-hygiene
+```
+### Verify Single & Bulk Addresses in Python
+
+```python
+from email_lead_hygiene import EmailLeadHygieneClient
+
+checker = EmailLeadHygieneClient(api_key="YOUR_KEY_HERE")
+single = checker.verify("alex@gnail.com")
+batch = checker.verify_bulk(["team@acme.org", "temp@yopmail.com"])
+print(single, batch)
+```
+
 ## Quick Start (Python)
+
+## Option 2: Direct REST API (`requests`)
+
+Call the verification endpoint directly without installing the wrapper:
 
 ```python
 import requests
@@ -43,3 +71,5 @@ print(response.json())
 "status": "typo_suspected"
 }
 ```
+
+MIT — Free for personal and commercial projects. Powered by [Email & Lead Hygiene on RapidAPI](https://rapidapi.com/medhakamath/api/email-lead-hygiene).
